@@ -1,5 +1,3 @@
-## Uploading files directly to a storage location
-
 Both regular and Intelligent Ingestion uploads use the same API function available in the `Client` class. However, if your account has Intelligent Ingestion support enabled and you prefer using the regular uploading mechanism, you could disable it by setting the `useIntelligentIngestionIfAvailable` argument to `false` (see the relevant examples below.)
 
 ### Swift Example
@@ -88,7 +86,7 @@ NSError *error;
 // Initialize a `Security` object by providing a `FSPolicy` object and your app secret.
 // You can find and/or enable your app secret in the Developer Portal.
 FSSecurity *security = [[FSSecurity alloc] initWithPolicy:policy
-                                                appSecret:@"7QUKQNWPB5H7PK4MEMMDVBN66E"
+                                                appSecret:@"YOUR-APP-SECRET"
                                                     error:&error];
 
 if (error != nil) {
