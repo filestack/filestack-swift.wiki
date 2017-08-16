@@ -8,7 +8,7 @@
     import FilestackSDK
     ```
     
-2. Instantiate a `Client` object by providing your API key and, optionally a `Security` object:
+2. Instantiate a `Client` object by providing your API key and, optionally, a `Security` object:
 
     ```swift
     // Initialize a `Policy` with the expiry time and permissions you need.
@@ -36,7 +36,7 @@
     @import FilestackSDK;
     ```
 
-2. Instantiate a `FSClient` object by providing your API key and, optionally a `FSSecurity` object:
+2. Instantiate a `FSClient` object by providing your API key and, optionally, a `FSSecurity` object:
 
     ```objective-c
     // Initialize a `FSPolicy` object with the expiry time and permissions you need.
