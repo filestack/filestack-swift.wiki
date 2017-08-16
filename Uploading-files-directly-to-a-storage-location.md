@@ -53,11 +53,11 @@ client.multiPartUpload(// Set the URL pointing to the local file you want to upl
                        uploadProgress: uploadProgress) { response in
 
     // Try to obtain Filestack handle
-	if let json = response?.json, let handle = json["handle"] as? String {
-		// Use Filestack handle
-	} else if let error = response?.error {
-		// Handle error
-	}
+    if let json = response?.json, let handle = json["handle"] as? String {
+        // Use Filestack handle
+    } else if let error = response?.error {
+        // Handle error
+    }
 }
 ```
 
@@ -86,7 +86,7 @@ NSError *error;
 // Initialize a `Security` object by providing a `FSPolicy` object and your app secret.
 // You can find and/or enable your app secret in the Developer Portal.
 FSSecurity *security = [[FSSecurity alloc] initWithPolicy:policy
-                                                appSecret:@"7QUKQNWPB5H7PK4MEMMDVBN66E"
+                                                appSecret:@"YOUR-APP-SECRET"
                                                     error:&error];
 
 if (error != nil) {
