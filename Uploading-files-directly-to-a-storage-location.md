@@ -86,7 +86,7 @@ NSError *error;
 // Initialize a `Security` object by providing a `FSPolicy` object and your app secret.
 // You can find and/or enable your app secret in the Developer Portal.
 FSSecurity *security = [[FSSecurity alloc] initWithPolicy:policy
-                                                appSecret:@"YOUR-APP-SECRET"
+                                                appSecret:@"7QUKQNWPB5H7PK4MEMMDVBN66E"
                                                     error:&error];
 
 if (error != nil) {
@@ -98,7 +98,7 @@ if (error != nil) {
 NSURL *localURL = [[NSBundle mainBundle] URLForResource:@"YOUR-IMAGE" 
                                           withExtension:@"jpg"];
 
-// Initialize your `Client` object by passing a valid API key, and security options.
+// Initialize your `FSClient` object by passing a valid API key, and security options.
 FSClient *client = [[FSClient alloc] initWithApiKey:@"YOUR-API-KEY"
                                            security:security];
 
