@@ -61,7 +61,7 @@
     // Initialize a `Security` object by providing a `FSPolicy` object and your app secret.
     // You can find and/or enable your app secret in the Developer Portal.
     FSSecurity *security = [[FSSecurity alloc] initWithPolicy:policy
-                                                    appSecret:@"7QUKQNWPB5H7PK4MEMMDVBN66E"
+                                                    appSecret:@"YOUR-APP-SECRET"
                                                         error:&error];
     
     if (error != nil) {
