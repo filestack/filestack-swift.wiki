@@ -8,11 +8,11 @@ To integrate FilestackSDK into your Xcode project using CocoaPods, specify it in
 
 ```
 source 'https://github.com/CocoaPods/Specs.git'
-platform :ios, '10.0'
+platform :ios, '9.0'
 use_frameworks!
 
 target '<Your Target Name>' do
-    pod 'FilestackSDK', '~> 1.0'
+    pod 'FilestackSDK', '~> 1.0-pre1'
 end
 ```
 
@@ -33,7 +33,7 @@ $ brew install carthage
 
 To integrate FilestackSDK into your Xcode project using Carthage, specify it in your `Cartfile`:
 
-`github "filestack/filestack-swift" ~> 1.0`
+`github "filestack/filestack-swift" ~> 1.0-pre1`
 
 Run `carthage update` to build the framework and drag the built `FilestackSDK.framework` into your Xcode project.
 
