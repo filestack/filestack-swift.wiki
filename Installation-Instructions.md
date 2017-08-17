@@ -45,11 +45,13 @@ Open up Terminal, cd into your top-level project directory, and run the followin
 
 `$ git init`
 
-Add FilestackSDK as a git submodule by running the following command:
+Add FilestackSDK and its dependencies as git submodules by running the following commands:
 
-`$ git submodule add https://github.com/filestack/filestack-swift.git`
-`$ git submodule add https://github.com/Alamofire/Alamofire.git`
-`$ git submodule add https://github.com/sgl0v/SCrypto.git`
+```shell
+$ git submodule add https://github.com/filestack/filestack-swift.git
+$ git submodule add https://github.com/Alamofire/Alamofire.git
+$ git submodule add https://github.com/onmyway133/Arcane.git
+```
 
 Open the new `filestack-swift` folder, and drag the FilestackSDK.xcodeproj into the Project Navigator of your application's Xcode project.
 
@@ -62,4 +64,4 @@ In the tab bar at the top of that window, open the "General" panel.
 
 Click on the + button under the "Embedded Binaries" section and choose the `FilestackSDK.framework` for iOS.
 
-Repeat the same process for adding `Alamofire` and `SCrypto` frameworks.
+Repeat the same process for adding `Alamofire` and `Arcane` frameworks.
