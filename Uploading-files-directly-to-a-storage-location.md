@@ -8,7 +8,7 @@ let oneDayInSeconds: TimeInterval = 60 * 60 * 24 // expires tomorrow
 let policy = Policy(// Set your expiry time (24 hours in our case)
                     expiry: Date(timeIntervalSinceNow: oneDayInSeconds),
                     // Set the permissions you want your policy to have
-                    call: [.pick, .read, .remove, .stat, .store, .convert, .write])
+                    call: [.pick, .read, .store])
 
 // Initialize a `Security` object by providing a `Policy` object and your app secret.
 // You can find and/or enable your app secret in the Developer Portal.
@@ -67,16 +67,7 @@ client.multiPartUpload(// Set the URL pointing to the local file you want to upl
 // Initialize a `FSPolicy` object with the expiry time and permissions you need.
 NSTimeInterval oneDayInSeconds = 60 * 60 * 24; // expires tomorrow
 NSDate *expiryDate = [[NSDate alloc] initWithTimeIntervalSinceNow:oneDayInSeconds];
-
-NSArray<NSNumber *> *permissions = @[
-  @(FSPolicyCallPick),
-  @(FSPolicyCallRead),
-  @(FSPolicyCallRemove),
-  @(FSPolicyCallStat),
-  @(FSPolicyCallStore),
-  @(FSPolicyCallConvert),
-  @(FSPolicyCallWrite)
-];
+FSPolicyCall permissions = FSPolicyCallPick | FSPolicyCallRead | FSPolicyCallStore;
 
 FSPolicy *policy = [[FSPolicy alloc] initWithExpiry:expiryDate
                                                call:permissions];
