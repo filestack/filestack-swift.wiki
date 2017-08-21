@@ -42,7 +42,6 @@
     // Initialize a `FSPolicy` object with the expiry time and permissions you need.
     NSTimeInterval oneDayInSeconds = 60 * 60 * 24; // expires tomorrow
     NSDate *expiryDate = [[NSDate alloc] initWithTimeIntervalSinceNow:oneDayInSeconds];
-    
     FSPolicyCall permissions = FSPolicyCallPick | FSPolicyCallRead | FSPolicyCallStore;
     
     FSPolicy *policy = [[FSPolicy alloc] initWithExpiry:expiryDate
