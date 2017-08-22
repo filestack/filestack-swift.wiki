@@ -31,27 +31,26 @@ let uploadProgress: (Progress) -> Void = { progress in
 
 // Call the function in your `Client` instance that takes care of file uploading.
 // Please notice that some of the parameters are optional and have default values.
-client.multiPartUpload(// Set the URL pointing to the local file you want to upload.
-                       from: localURL, 
-                       // Set the destination storage location here.
-                       // Please notice that Amazon S3 is currently the only 
-                       // supported storage location so you can omit this parameter,
-                       // and Amazon S3 will be assumed.
-                       storage: .s3, 
-                       // Set to `false` if you don't want to use 
-                       // Intelligent Ingestion regardless of whether it is available 
-                       // for you.
-                       useIntelligentIngestionIfAvailable: true, 
-                       // Set the dispatch queue where you want your upload progress 
-                       // and completion handlers to be called. 
-                       // Remember that any UI updates should be performed on the                       
-                       // main queue.
-                       // You can omit this parameter, and the main queue will be
-                       // used by default.
-                       queue: .main,
-                       // Set your upload progress handler here (optional)
-                       uploadProgress: uploadProgress) { response in
-
+let multiPartUpload = client.multiPartUpload(// Set the URL pointing to the local file you want to upload.
+                                             from: localURL, 
+                                            // Set the destination storage location here.
+                                            // Please notice that Amazon S3 is currently the only 
+                                            // supported storage location so you can omit this parameter,
+                                            // and Amazon S3 will be assumed.
+                                            storage: .s3, 
+                                            // Set to `false` if you don't want to use 
+                                            // Intelligent Ingestion regardless of whether it is available 
+                                            // for you.
+                                            useIntelligentIngestionIfAvailable: true, 
+                                            // Set the dispatch queue where you want your upload progress 
+                                            // and completion handlers to be called. 
+                                            // Remember that any UI updates should be performed on the                       
+                                            // main queue.
+                                            // You can omit this parameter, and the main queue will be
+                                            // used by default.
+                                            queue: .main,
+                                            // Set your upload progress handler here (optional)
+                                           uploadProgress: uploadProgress) { response in
     // Try to obtain Filestack handle
     if let json = response?.json, let handle = json["handle"] as? String {
         // Use Filestack handle
@@ -59,6 +58,9 @@ client.multiPartUpload(// Set the URL pointing to the local file you want to upl
         // Handle error
     }
 }
+
+// Cancelling ongoing multipart upload.
+multipartUpload.cancel()
 ```
 
 ### Objective-C Example
@@ -101,23 +103,27 @@ void (^uploadProgress)(NSProgress *) = ^(NSProgress *progress) {
 
 // Call the function in your `FSClient` instance that takes care of file uploading.
 // Please notice that some of the parameters are optional and have default values.
-[client multiPartUploadFrom:localURL
-                    storage:FSStorageLocationS3
-useIntelligentIngestionIfAvailable:YES
-                      queue:dispatch_get_main_queue()
-             uploadProgress:uploadProgress
-          completionHandler:^(FSNetworkJSONResponse * _Nullable response) {
-              NSDictionary *jsonResponse = response.json;
-              NSString *handle = jsonResponse[@"handle"];
-              NSError *error = response.error;
+MultipartUpload *multipartUpload = [client multiPartUploadFrom:localURL
+                                                       storage:FSStorageLocationS3
+                            useIntelligentIngestionIfAvailable:YES
+                                                         queue:dispatch_get_main_queue()
+                                                uploadProgress:uploadProgress
+             completionHandler:^(FSNetworkJSONResponse * _Nullable response) {
             
-              if (handle) {
-                  // Use Filestack handle
-                  NSLog(@"Handle is: %@", handle);
-              } else if (error) {
-                  // Handle error
-                  NSLog(@"Error is: %@", error);
-              }
-          }
+                 NSDictionary *jsonResponse = response.json;
+                 NSString *handle = jsonResponse[@"handle"];
+                 NSError *error = response.error;
+            
+                 if (handle) {
+                     // Use Filestack handle
+                     NSLog(@"Handle is: %@", handle);
+                 } else if (error) {
+                     // Handle error
+                     NSLog(@"Error is: %@", error);
+                 }
+             }
 ];
+
+// Cancelling ongoing multipart upload.
+[multipartUpload cancel];
 ```
